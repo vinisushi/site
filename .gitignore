@@ -1,0 +1,15 @@
+# Nada de senha, chave ou configuração secreta neste repositório (ele é público).
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.pfx
+env_secret/
+secrets/
+credenciais*
+# Arquivos do Windows e do editor
+Thumbs.db
+desktop.ini
+.vscode/
+node_modules/
