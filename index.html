@@ -2,10 +2,6 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <!-- Voltar do clube pelo Safari do iPhone: ele trocava o endereço para este
-       site mas deixava a tela do clube parada (05/12/2026). Quando a página
-       volta guardada na memória, abre de novo para o celular desenhá-la. -->
-  <script>addEventListener('pageshow',function(e){if(e.persisted)location.reload()});</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vini Sushi · Buffet, sushi e delivery em Alvorada</title>
   <meta name="description" content="Buffet de sushi, pratos quentes e pizza em Alvorada. Peça pelo app do Vini Sushi e receba em casa, ou venha para o buffet.">
@@ -1175,6 +1171,12 @@
     // Pedido: direto no cardápio, aberto, sem login (o login só no carrinho).
     document.querySelectorAll('[data-pedido]').forEach((a) => (a.href = APP + '/socio'));
     document.querySelectorAll('[data-clube]').forEach((a) => (a.href = CLUBE));
+    // O clube e o cardápio abrem numa aba nova (05/12/2026): voltar deles pelo
+    // Safari do iPhone mudava o endereço, mas a tela ficava parada no clube.
+    document.querySelectorAll('[data-pedido], [data-clube]').forEach((a) => {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
     // Privacidade e Cookies: as páginas do app, as mesmas do clube
     document.querySelectorAll('[data-doc]').forEach((a) => (a.href = APP + '/' + a.dataset.doc));
     // Privacidade e Cookies abrem num pop-up, sem sair da página
