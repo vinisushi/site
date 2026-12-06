@@ -541,10 +541,13 @@
        o nome, Normal e Sócio lado a lado, e a faixa verde da economia no pé (dono, 04/12/2026) */
     @media (max-width: 560px) {
       .pc-trilho { gap: 8px; }
-      .pc-card { flex-direction: column; align-items: stretch; gap: 0; width: 124px; padding: 0; border-radius: 14px; overflow: hidden; }
+      .pc-card { flex-direction: column; align-items: stretch; gap: 0; width: 140px; padding: 0; border-radius: 14px; overflow: hidden; }
       .pc-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 0; }
       .pc-info { display: flex; flex-direction: column; flex: 1; }
-      .pc-info h3 { margin: 8px 8px 0; font-size: 12px; line-height: 1.25; min-height: 2.5em; }
+      /* O nome sempre em 2 linhas (dono, 05/12/2026): o cartão de 140px cabe
+         todos; se um nome novo for maior, corta com "…" em vez de esticar os
+         cartões e deixar o espaço em branco embaixo dos preços. */
+      .pc-info h3 { margin: 8px 8px 0; font-size: 12px; line-height: 1.25; height: 2.5em; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .pc-precos { gap: 6px; margin: 4px 8px 8px; }
       .pc-precos small { font-size: 9.5px; }
       .pc-precos b { font-size: 12.5px; white-space: nowrap; }
