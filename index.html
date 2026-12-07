@@ -568,6 +568,45 @@
     }
     @media (prefers-reduced-motion: reduce) { .pc-trilho { animation: none; } .pc-faixa { overflow-x: auto; } }
   </style>
+  <script>
+    /* Letra sempre no nosso tamanho (dono, 07/12/2026). Com a fonte do celular no
+       máximo, o navegador de dentro do Instagram (Android) aumenta todas as letras
+       e o site estoura a tela; o -webkit-text-size-adjust ele ignora. Aqui se mede
+       quanto ele aumentou (uma letra de 100 px sai com 100 x f) e cada tamanho de
+       letra do CSS é dividido por f: o que aparece volta a ser o nosso. No Chrome,
+       no iPhone e no computador f = 1 e nada muda. */
+    (function () {
+      function mede() {
+        // A régua vai dentro do título, no meio do texto: é lá que o aumento acontece.
+        var dono = document.querySelector('h1') || document.body;
+        var p = document.createElement('span');
+        p.style.cssText = 'font-size:100px;line-height:1;display:inline-block;width:0;overflow:hidden;vertical-align:top';
+        p.textContent = 'x';
+        dono.appendChild(p);
+        var f = Math.max(parseFloat(getComputedStyle(p).fontSize) / 100, p.getBoundingClientRect().height / 100);
+        p.remove();
+        var teste = /[?&]letra=([0-9.]+)/.exec(location.search); // só para testar: ?letra=1.6
+        return teste ? parseFloat(teste[1]) : f;
+      }
+      function ajusta(regras, f) {
+        for (var i = 0; i < regras.length; i++) {
+          var r = regras[i];
+          if (r.style && r.style.fontSize) r.style.fontSize = 'calc((' + r.style.fontSize + ') / ' + f + ')';
+          if (r.cssRules) ajusta(r.cssRules, f);
+        }
+      }
+      function corrige() {
+        var f = mede();
+        if (!(f > 1.02)) return;
+        for (var k = 0; k < document.styleSheets.length; k++) {
+          try { ajusta(document.styleSheets[k].cssRules, f); } catch (e) {}
+        }
+        // O que não tem tamanho no CSS herda do html (16 px do navegador).
+        document.documentElement.style.fontSize = 'calc(16px / ' + f + ')';
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', corrige); else corrige();
+    })();
+  </script>
 </head>
 <body>
 
