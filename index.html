@@ -1238,8 +1238,10 @@
     const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     const APP = local ? 'http://127.0.0.1:3001' : 'https://app.viniclube.com.br';
     const CLUBE = local ? 'http://127.0.0.1:3001/clube' : 'https://viniclube.com.br';
-    // Pedido: direto no cardápio, aberto, sem login (o login só no carrinho).
-    document.querySelectorAll('[data-pedido]').forEach((a) => (a.href = APP + '/socio'));
+    // O cardápio novo, feito para quem chega de fora (dono, 10/12/2026).
+    const MENU = local ? 'http://127.0.0.1:3001/socio/menu' : 'https://menu.viniclube.com.br';
+    // Pedido: direto no cardápio novo (menu.viniclube.com.br), aberto, sem login (o login só no carrinho).
+    document.querySelectorAll('[data-pedido]').forEach((a) => (a.href = MENU));
     document.querySelectorAll('[data-clube]').forEach((a) => (a.href = CLUBE));
     // O clube e o cardápio abrem numa aba nova (05/12/2026): voltar deles pelo
     // Safari do iPhone mudava o endereço, mas a tela ficava parada no clube.
