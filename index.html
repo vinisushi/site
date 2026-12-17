@@ -187,99 +187,44 @@
     .mini-cel { margin: auto auto 0; width: 220px; border-radius: 36px; padding: 8px; background: var(--preto); box-shadow: 0 18px 36px rgba(0,0,0,.18); }
     .mini-tela { position: relative; overflow: hidden; height: 422px; border-radius: 28px; background: #fff; }
     .mini-tela::before { z-index: 4; content: ""; position: absolute; top: 7px; left: 50%; transform: translateX(-50%); width: 60px; height: 14px; border-radius: 10px; background: var(--preto); }
-    .quadro { position: absolute; top: 14px; left: 0; width: 100%; height: auto; }
-    .quadro.c1, .quadro.c2, .quadro.k2, .quadro.k3, .quadro.k4, .quadro.e2, .quadro.e3, .quadro.e4, .quadro.e5 { opacity: 0; }
+    .quadro { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
+    .quadro.depois { opacity: 0; }
     .dedo { position: absolute; z-index: 3; width: 22px; height: 22px; border-radius: 50%; background: rgba(18,18,18,.28); border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 6px rgba(0,0,0,.3); pointer-events: none; transform: translate(-50%, -50%); opacity: 0; }
-    .a1 { animation: a1 10s infinite; }
-    .dedo-0 { animation: dedo0 10s infinite; }
-    .c1 { animation: c1 10s infinite; }
-    .c2 { animation: c2 10s infinite; }
-    .dedo-1 { animation: dedo1 10s infinite; }
-    .k2 { animation: k2 10s infinite; }
-    .k3 { animation: k3 10s infinite; }
-    .k4 { animation: k4 10s infinite; }
-    .dedo-2 { animation: dedo2 10s infinite; }
-    .e2 { animation: e2 10s infinite; }
-    .e3 { animation: e3 10s infinite; }
-    .e4 { animation: e4 10s infinite; }
-    .e5 { animation: e5 10s infinite; }
 
-    /* passo 1: toca no Combo 50 (50% / 67%), abre a página, a página rola até o botão,
-       toca em Adicionar ao carrinho (36% / 78%), e volta ao topo mostrando o carrinho com 1 */
-    /* passo 1: a entrada do cardápio desce devagar, volta ao topo e toca em Combos (36% / 56,6%) */
-    @keyframes a1 {
-      0%, 22% { transform: translateY(0); }
-      40%, 52% { transform: translateY(-33px); }
-      64%, 100% { transform: translateY(0); }
-    }
-    @keyframes dedo0 {
-      0%, 64% { left: 36%; top: 68.7%; opacity: 0; }
-      68% { opacity: 1; }
-      74% { left: 36%; top: 42.3%; transform: translate(-50%, -50%); }
-      78% { left: 36%; top: 42.3%; transform: translate(-50%, -50%) scale(.7); }
-      81% { left: 36%; top: 42.3%; transform: translate(-50%, -50%); opacity: 1; }
-      86%, 100% { left: 36%; top: 42.3%; opacity: 0; }
-    }
-    @keyframes c1 {
-      0%, 27% { opacity: 0; transform: translateY(0); }
-      29%, 37% { opacity: 1; transform: translateY(0); }
-      45%, 59% { opacity: 1; transform: translateY(0); }
-      61%, 100% { opacity: 0; transform: translateY(0); }
-    }
-    @keyframes c2 {
-      0%, 58% { opacity: 0; transform: translateY(0); }
-      60%, 68% { opacity: 1; transform: translateY(0); }
-      76%, 94% { opacity: 1; transform: translateY(0); }
-      97%, 100% { opacity: 0; transform: translateY(0); }
-    }
-    @keyframes dedo1 {
-      0%, 6% { left: 50%; top: 68.7%; opacity: 0; }
-      11% { opacity: 1; }
-      18% { left: 50%; top: 50.1%; transform: translate(-50%, -50%); }
-      22% { left: 50%; top: 50.1%; transform: translate(-50%, -50%) scale(.7); }
-      25% { left: 50%; top: 50.1%; transform: translate(-50%, -50%); opacity: 1; }
-      30%, 44% { left: 50%; top: 50.1%; opacity: 0; }
-      49% { left: 36%; top: 91.5%; opacity: 1; transform: translate(-50%, -50%); }
-      53% { left: 36%; top: 91.5%; transform: translate(-50%, -50%); }
-      56% { left: 36%; top: 91.5%; transform: translate(-50%, -50%) scale(.7); }
-      59% { left: 36%; top: 91.5%; transform: translate(-50%, -50%); opacity: 1; }
-      65%, 100% { left: 36%; top: 91.5%; opacity: 0; }
-    }
-
-    /* passo 2: toca no + do Temaki (53% / 61%), a tela rola até o Continuar,
-       toca em Continuar (50% / 95%), e abre o "Como você quer receber?" */
-    @keyframes k2 {
-      0%, 24% { opacity: 0; transform: translateY(0); }
-      26%, 32% { opacity: 1; transform: translateY(0); }
-      40% { opacity: 1; transform: translateY(-20px); }
-      41%, 100% { opacity: 0; transform: translateY(-20px); }
-    }
-    @keyframes k3 {
-      0%, 39% { opacity: 0; transform: translateY(0); }
-      40% { opacity: 1; transform: translateY(0); }
-      50%, 66% { opacity: 1; transform: translateY(-48px); }
-      68%, 100% { opacity: 0; transform: translateY(-48px); }
-    }
-    @keyframes k4 { 0%, 66% { opacity: 0; } 68%, 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
-    @keyframes dedo2 {
-      0%, 6% { left: 50%; top: 68.7%; opacity: 0; }
-      11% { opacity: 1; }
-      18% { left: 53%; top: 45.6%; transform: translate(-50%, -50%); }
-      22% { left: 53%; top: 45.6%; transform: translate(-50%, -50%) scale(.7); }
-      25% { left: 53%; top: 45.6%; transform: translate(-50%, -50%); opacity: 1; }
-      30%, 50% { left: 53%; top: 45.6%; opacity: 0; }
-      55% { left: 50%; top: 92.8%; opacity: 1; transform: translate(-50%, -50%); }
-      59% { left: 50%; top: 92.8%; transform: translate(-50%, -50%); }
-      62% { left: 50%; top: 92.8%; transform: translate(-50%, -50%) scale(.7); }
-      65% { left: 50%; top: 92.8%; transform: translate(-50%, -50%); opacity: 1; }
-      71%, 100% { left: 50%; top: 92.8%; opacity: 0; }
-    }
-
-    /* passo 3: pago, preparando, pronto, enviado, entregue */
-    @keyframes e2 { 0%, 16% { opacity: 0; } 19%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
-    @keyframes e3 { 0%, 34% { opacity: 0; } 37%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
-    @keyframes e4 { 0%, 52% { opacity: 0; } 55%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
-    @keyframes e5 { 0%, 70% { opacity: 0; } 73%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    /* As telas de "Pedir é rápido" (17/12/2026): o cardápio de verdade, do primeiro toque até a entrega,
+       comprando sem cadastro. Cada tela entra por cima da anterior, e o dedo toca onde a pessoa tocaria. */
+    .p1q1 { animation: p1q1 8s infinite; }
+    @keyframes p1q1 { 0%, 42% { opacity: 0; } 43.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .dedo-p1 { animation: dedo-p1 8s infinite; }
+    @keyframes dedo-p1 { 0% { left: 50%; top: 78%; opacity: 0; } 23% { left: 50%; top: 78%; opacity: 0; } 27% { left: 50%; top: 78%; opacity: 1; } 40% { left: 50%; top: 44%; opacity: 1; } 44% { left: 50%; top: 44%; opacity: 0; } 100% { left: 50%; top: 44%; opacity: 0; } }
+    .p2q1 { animation: p2q1 10s infinite; }
+    @keyframes p2q1 { 0%, 24% { opacity: 0; } 25.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .p2q2 { animation: p2q2 10s infinite; }
+    @keyframes p2q2 { 0%, 60% { opacity: 0; } 61.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .dedo-p2 { animation: dedo-p2 10s infinite; }
+    @keyframes dedo-p2 { 0% { left: 61.8%; top: 46.1%; opacity: 0; transform: translate(-50%, -50%); } 9% { left: 61.8%; top: 46.1%; opacity: 0; transform: translate(-50%, -50%); } 14% { left: 61.8%; top: 40.1%; opacity: 1; transform: translate(-50%, -50%); } 20% { left: 61.8%; top: 40.1%; opacity: 1; transform: translate(-50%, -50%); } 22% { left: 61.8%; top: 40.1%; opacity: 1; transform: translate(-50%, -50%) scale(.7); } 24% { left: 61.8%; top: 40.1%; opacity: 0; transform: translate(-50%, -50%); } 45% { left: 39.7%; top: 98%; opacity: 0; transform: translate(-50%, -50%); } 50% { left: 39.7%; top: 93.8%; opacity: 1; transform: translate(-50%, -50%); } 56% { left: 39.7%; top: 93.8%; opacity: 1; transform: translate(-50%, -50%); } 58% { left: 39.7%; top: 93.8%; opacity: 1; transform: translate(-50%, -50%) scale(.7); } 60% { left: 39.7%; top: 93.8%; opacity: 0; transform: translate(-50%, -50%); } 79% { left: 50%; top: 92.8%; opacity: 0; transform: translate(-50%, -50%); } 84% { left: 50%; top: 86.8%; opacity: 1; transform: translate(-50%, -50%); } 88% { left: 50%; top: 86.8%; opacity: 1; transform: translate(-50%, -50%); } 90% { left: 50%; top: 86.8%; opacity: 1; transform: translate(-50%, -50%) scale(.7); } 92% { left: 50%; top: 86.8%; opacity: 0; transform: translate(-50%, -50%); } 100% { left: 50%; top: 86.8%; opacity: 0; transform: translate(-50%, -50%); } }
+    .p3q1 { animation: p3q1 15s infinite; }
+    @keyframes p3q1 { 0%, 13% { opacity: 0; } 14.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .p3q2 { animation: p3q2 15s infinite; }
+    @keyframes p3q2 { 0%, 31% { opacity: 0; } 32.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .p3q3 { animation: p3q3 15s infinite; }
+    @keyframes p3q3 { 0%, 50% { opacity: 0; } 51.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .p3q4 { animation: p3q4 15s infinite; }
+    @keyframes p3q4 { 0%, 72% { opacity: 0; } 73.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .dedo-p3 { animation: dedo-p3 15s infinite; }
+    @keyframes dedo-p3 { 0% { left: 50%; top: 98%; opacity: 0; transform: translate(-50%, -50%); } 20% { left: 50%; top: 98%; opacity: 0; transform: translate(-50%, -50%); } 25% { left: 50%; top: 93.1%; opacity: 1; transform: translate(-50%, -50%); } 27% { left: 50%; top: 93.1%; opacity: 1; transform: translate(-50%, -50%); } 29% { left: 50%; top: 93.1%; opacity: 1; transform: translate(-50%, -50%) scale(.7); } 31% { left: 50%; top: 93.1%; opacity: 0; transform: translate(-50%, -50%); } 39% { left: 50%; top: 85%; opacity: 0; transform: translate(-50%, -50%); } 44% { left: 50%; top: 79%; opacity: 1; transform: translate(-50%, -50%); } 46% { left: 50%; top: 79%; opacity: 1; transform: translate(-50%, -50%); } 48% { left: 50%; top: 79%; opacity: 1; transform: translate(-50%, -50%) scale(.7); } 50% { left: 50%; top: 79%; opacity: 0; transform: translate(-50%, -50%); } 61% { left: 50%; top: 87.4%; opacity: 0; transform: translate(-50%, -50%); } 66% { left: 50%; top: 81.4%; opacity: 1; transform: translate(-50%, -50%); } 68% { left: 50%; top: 81.4%; opacity: 1; transform: translate(-50%, -50%); } 70% { left: 50%; top: 81.4%; opacity: 1; transform: translate(-50%, -50%) scale(.7); } 72% { left: 50%; top: 81.4%; opacity: 0; transform: translate(-50%, -50%); } 83% { left: 50%; top: 93.3%; opacity: 0; transform: translate(-50%, -50%); } 88% { left: 50%; top: 87.3%; opacity: 1; transform: translate(-50%, -50%); } 89% { left: 50%; top: 87.3%; opacity: 1; transform: translate(-50%, -50%); } 91% { left: 50%; top: 87.3%; opacity: 1; transform: translate(-50%, -50%) scale(.7); } 93% { left: 50%; top: 87.3%; opacity: 0; transform: translate(-50%, -50%); } 100% { left: 50%; top: 87.3%; opacity: 0; transform: translate(-50%, -50%); } }
+    .p4q1 { animation: p4q1 15s infinite; }
+    @keyframes p4q1 { 0%, 17% { opacity: 0; } 18.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .p4q2 { animation: p4q2 15s infinite; }
+    @keyframes p4q2 { 0%, 36% { opacity: 0; } 37.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .p4q3 { animation: p4q3 15s infinite; }
+    @keyframes p4q3 { 0%, 50% { opacity: 0; } 51.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .p4q4 { animation: p4q4 15s infinite; }
+    @keyframes p4q4 { 0%, 64% { opacity: 0; } 65.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .p4q5 { animation: p4q5 15s infinite; }
+    @keyframes p4q5 { 0%, 82% { opacity: 0; } 83.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .dedo-p4 { animation: dedo-p4 15s infinite; }
+    @keyframes dedo-p4 { 0% { left: 62.1%; top: 98%; opacity: 0; transform: translate(-50%, -50%); } 25% { left: 62.1%; top: 98%; opacity: 0; transform: translate(-50%, -50%); } 30% { left: 62.1%; top: 93%; opacity: 1; transform: translate(-50%, -50%); } 32% { left: 62.1%; top: 93%; opacity: 1; transform: translate(-50%, -50%); } 34% { left: 62.1%; top: 93%; opacity: 1; transform: translate(-50%, -50%) scale(.7); } 36% { left: 62.1%; top: 93%; opacity: 0; transform: translate(-50%, -50%); } 100% { left: 62.1%; top: 93%; opacity: 0; transform: translate(-50%, -50%); } }
     @media (prefers-reduced-motion: reduce) { .mini-tela * { animation: none !important; } }
     /* Fora da tela, a animação do celular fica parada: não gasta o aparelho e começa do zero quando a pessoa chega (Foundation: velocidade) */
     .mini-cel.fora .mini-tela * { animation-play-state: paused; }
@@ -770,7 +715,7 @@
     <section class="secao" id="pedir">
       <div class="miolo">
         <!-- No computador (dono, 04/12/2026): no mesmo jeito do "Assinar leva 1 minuto" do clube.
-             Os passos à esquerda e um celular grande à direita; troca sozinho a cada 10 s,
+             Os passos à esquerda e um celular grande à direita; troca sozinho no fim de cada passo,
              e tocar num passo mostra o celular dele desde o começo -->
         <div class="pedir-pc">
           <div class="pedir-pc-texto">
@@ -779,7 +724,7 @@
             <ol class="pedir-pc-lista" role="tablist" aria-label="Como pedir">
               <li><button type="button" role="tab" class="pedir-pc-item ativo" data-passo="0" aria-selected="true">
                 <span class="pedir-pc-numero" aria-hidden="true">1</span>
-                <span><strong>Abra o cardápio</strong><span>Abre no navegador, sem baixar nada. Os combos e os mais vendidos logo na&nbsp;entrada.</span></span>
+                <span><strong>Abra o cardápio</strong><span>Abre no navegador, sem baixar nada. Os combos e os preços logo na&nbsp;entrada.</span></span>
               </button></li>
               <li><button type="button" role="tab" class="pedir-pc-item" data-passo="1" aria-selected="false">
                 <span class="pedir-pc-numero" aria-hidden="true">2</span>
@@ -787,39 +732,43 @@
               </button></li>
               <li><button type="button" role="tab" class="pedir-pc-item" data-passo="2" aria-selected="false">
                 <span class="pedir-pc-numero" aria-hidden="true">3</span>
-                <span><strong>Monte o carrinho</strong><span>Adicione o que quiser. Na hora de fechar, entre ou crie sua conta em um&nbsp;minuto.</span></span>
+                <span><strong>Monte o carrinho</strong><span>Adicione o que quiser. Para fechar, só nome, telefone e CPF, sem criar&nbsp;conta.</span></span>
               </button></li>
               <li><button type="button" role="tab" class="pedir-pc-item" data-passo="3" aria-selected="false">
                 <span class="pedir-pc-numero" aria-hidden="true">4</span>
-                <span><strong>Receba ou retire</strong><span>Tele-entrega na sua casa ou retirada no balcão. Acompanhe cada etapa pelo&nbsp;app.</span></span>
+                <span><strong>Receba ou retire</strong><span>Tele-entrega na sua casa ou retirada no balcão. Acompanhe cada etapa pelo&nbsp;celular.</span></span>
               </button></li>
             </ol>
             <a class="botao botao-vermelho pedir-pc-botao" data-pedido href="#">Fazer meu pedido agora</a>
           </div>
           <div class="pedir-pc-celular">
             <div class="mini-cel" data-passo="0" aria-hidden="true"><div class="mini-tela">
-              <img class="quadro a1" src="img/app-cardapio-480.webp" srcset="img/app-cardapio-480.webp 480w, img/app-cardapio-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <span class="dedo dedo-0"></span>
+              <img class="quadro" src="img/pedir-menu-topo-480.webp" srcset="img/pedir-menu-topo-480.webp 480w, img/pedir-menu-topo-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p1q1" src="img/pedir-menu-lista-480.webp" srcset="img/pedir-menu-lista-480.webp 480w, img/pedir-menu-lista-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <span class="dedo dedo-p1"></span>
             </div></div>
             <div class="mini-cel" data-passo="1" hidden aria-hidden="true"><div class="mini-tela">
-              <img class="quadro" src="img/app-todas-combos-480.webp" srcset="img/app-todas-combos-480.webp 480w, img/app-todas-combos-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro c1" src="img/app-prato-1-480.webp" srcset="img/app-prato-1-480.webp 480w, img/app-prato-1-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro c2" src="img/app-prato-2-480.webp" srcset="img/app-prato-2-480.webp 480w, img/app-prato-2-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <span class="dedo dedo-1"></span>
+              <img class="quadro" src="img/pedir-menu-lista-480.webp" srcset="img/pedir-menu-lista-480.webp 480w, img/pedir-menu-lista-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p2q1" src="img/pedir-prato-480.webp" srcset="img/pedir-prato-480.webp 480w, img/pedir-prato-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p2q2" src="img/pedir-adicionado-480.webp" srcset="img/pedir-adicionado-480.webp 480w, img/pedir-adicionado-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <span class="dedo dedo-p2"></span>
             </div></div>
             <div class="mini-cel" data-passo="2" hidden aria-hidden="true"><div class="mini-tela">
-              <img class="quadro" src="img/app-carrinho-1-480.webp" srcset="img/app-carrinho-1-480.webp 480w, img/app-carrinho-1-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro k2" src="img/app-carrinho-2-480.webp" srcset="img/app-carrinho-2-480.webp 480w, img/app-carrinho-2-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro k3" src="img/app-carrinho-3-480.webp" srcset="img/app-carrinho-3-480.webp 480w, img/app-carrinho-3-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro k4" src="img/app-carrinho-4-480.webp" srcset="img/app-carrinho-4-480.webp 480w, img/app-carrinho-4-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <span class="dedo dedo-2"></span>
+              <img class="quadro" src="img/pedir-carrinho-480.webp" srcset="img/pedir-carrinho-480.webp 480w, img/pedir-carrinho-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p3q1" src="img/pedir-carrinho-fim-480.webp" srcset="img/pedir-carrinho-fim-480.webp 480w, img/pedir-carrinho-fim-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p3q2" src="img/pedir-escolha-480.webp" srcset="img/pedir-escolha-480.webp 480w, img/pedir-escolha-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p3q3" src="img/pedir-dados-480.webp" srcset="img/pedir-dados-480.webp 480w, img/pedir-dados-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p3q4" src="img/pedir-conferir-480.webp" srcset="img/pedir-conferir-480.webp 480w, img/pedir-conferir-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <span class="dedo dedo-p3"></span>
             </div></div>
             <div class="mini-cel" data-passo="3" hidden aria-hidden="true"><div class="mini-tela">
-              <img class="quadro" src="img/app-pedido-PAGO-480.webp" srcset="img/app-pedido-PAGO-480.webp 480w, img/app-pedido-PAGO-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro e2" src="img/app-pedido-PREPARANDO-480.webp" srcset="img/app-pedido-PREPARANDO-480.webp 480w, img/app-pedido-PREPARANDO-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro e3" src="img/app-pedido-PRONTO-480.webp" srcset="img/app-pedido-PRONTO-480.webp 480w, img/app-pedido-PRONTO-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro e4" src="img/app-pedido-ENVIADO-480.webp" srcset="img/app-pedido-ENVIADO-480.webp 480w, img/app-pedido-ENVIADO-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro e5" src="img/app-pedido-ENTREGUE-480.webp" srcset="img/app-pedido-ENTREGUE-480.webp 480w, img/app-pedido-ENTREGUE-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
+              <img class="quadro" src="img/pedir-endereco-480.webp" srcset="img/pedir-endereco-480.webp 480w, img/pedir-endereco-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p4q1" src="img/pedir-pagar-fim-480.webp" srcset="img/pedir-pagar-fim-480.webp 480w, img/pedir-pagar-fim-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p4q2" src="img/pedir-feito-480.webp" srcset="img/pedir-feito-480.webp 480w, img/pedir-feito-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p4q3" src="img/pedir-onde-preparando-480.webp" srcset="img/pedir-onde-preparando-480.webp 480w, img/pedir-onde-preparando-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p4q4" src="img/pedir-onde-enviado-480.webp" srcset="img/pedir-onde-enviado-480.webp 480w, img/pedir-onde-enviado-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p4q5" src="img/pedir-onde-entregue-480.webp" srcset="img/pedir-onde-entregue-480.webp 480w, img/pedir-onde-entregue-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <span class="dedo dedo-p4"></span>
             </div></div>
           </div>
         </div>
@@ -839,48 +788,52 @@
           <img class="fuji-traco" src="img/fuji-traco-800.webp" srcset="img/fuji-traco-800.webp 800w, img/fuji-traco-1600.webp 1600w" sizes="(max-width: 960px) 96vw, 1040px" width="1600" height="222" alt="" loading="lazy">
         </div>
         <div class="passos">
-          <!-- As telas são fotos do app de verdade (04/12/2026), sem nada desenhado por cima, só o dedo -->
-          <!-- 1. A entrada do cardápio no app: desce mostrando a tela e toca em Combos -->
+          <!-- As telas são fotos do cardápio de verdade (17/12/2026), sem nada desenhado por cima, só o dedo -->
+          <!-- 1. A entrada do cardápio: a pessoa arrasta e aparecem os pratos -->
           <article class="passo">
-            <span class="numero">1</span><h3>Abra o cardápio</h3><p>Abre no navegador, sem baixar nada. Os combos e os mais vendidos logo na&nbsp;entrada.</p>
+            <span class="numero">1</span><h3>Abra o cardápio</h3><p>Abre no navegador, sem baixar nada. Os combos e os preços logo na&nbsp;entrada.</p>
             <div class="mini-cel" aria-hidden="true"><div class="mini-tela">
-              <img class="quadro a1" src="img/app-cardapio-480.webp" srcset="img/app-cardapio-480.webp 480w, img/app-cardapio-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <span class="dedo dedo-0"></span>
+              <img class="quadro" src="img/pedir-menu-topo-480.webp" srcset="img/pedir-menu-topo-480.webp 480w, img/pedir-menu-topo-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p1q1" src="img/pedir-menu-lista-480.webp" srcset="img/pedir-menu-lista-480.webp 480w, img/pedir-menu-lista-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <span class="dedo dedo-p1"></span>
             </div></div>
           </article>
 
-          <!-- 2. O cardápio: na lista de Combos, toca no Combo 50, abre a página dele e toca em Adicionar ao carrinho -->
+          <!-- 2. Toca no Combo 50, abre o prato, toca em Adicionar ao carrinho e em Avançar -->
           <article class="passo">
             <span class="numero">2</span><h3>Escolha no cardápio</h3><p>Veja as fotos, os combos e os preços. Não precisa entrar em conta para&nbsp;olhar.</p>
             <div class="mini-cel" aria-hidden="true"><div class="mini-tela">
-              <img class="quadro" src="img/app-todas-combos-480.webp" srcset="img/app-todas-combos-480.webp 480w, img/app-todas-combos-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro c1" src="img/app-prato-1-480.webp" srcset="img/app-prato-1-480.webp 480w, img/app-prato-1-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro c2" src="img/app-prato-2-480.webp" srcset="img/app-prato-2-480.webp 480w, img/app-prato-2-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <span class="dedo dedo-1"></span>
+              <img class="quadro" src="img/pedir-menu-lista-480.webp" srcset="img/pedir-menu-lista-480.webp 480w, img/pedir-menu-lista-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p2q1" src="img/pedir-prato-480.webp" srcset="img/pedir-prato-480.webp 480w, img/pedir-prato-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p2q2" src="img/pedir-adicionado-480.webp" srcset="img/pedir-adicionado-480.webp 480w, img/pedir-adicionado-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <span class="dedo dedo-p2"></span>
             </div></div>
           </article>
 
-          <!-- 3. O carrinho: toca no + do Temaki (vai a 2), desce e toca em Continuar -->
+          <!-- 3. O carrinho, Continuar, Comprar sem cadastro, os dados e Está tudo certo -->
           <article class="passo">
-            <span class="numero">3</span><h3>Monte o carrinho</h3><p>Adicione o que quiser. Na hora de fechar, entre ou crie sua conta em um&nbsp;minuto.</p>
+            <span class="numero">3</span><h3>Monte o carrinho</h3><p>Adicione o que quiser. Para fechar, só nome, telefone e CPF, sem criar&nbsp;conta.</p>
             <div class="mini-cel" aria-hidden="true"><div class="mini-tela">
-              <img class="quadro" src="img/app-carrinho-1-480.webp" srcset="img/app-carrinho-1-480.webp 480w, img/app-carrinho-1-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro k2" src="img/app-carrinho-2-480.webp" srcset="img/app-carrinho-2-480.webp 480w, img/app-carrinho-2-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro k3" src="img/app-carrinho-3-480.webp" srcset="img/app-carrinho-3-480.webp 480w, img/app-carrinho-3-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro k4" src="img/app-carrinho-4-480.webp" srcset="img/app-carrinho-4-480.webp 480w, img/app-carrinho-4-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <span class="dedo dedo-2"></span>
+              <img class="quadro" src="img/pedir-carrinho-480.webp" srcset="img/pedir-carrinho-480.webp 480w, img/pedir-carrinho-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p3q1" src="img/pedir-carrinho-fim-480.webp" srcset="img/pedir-carrinho-fim-480.webp 480w, img/pedir-carrinho-fim-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p3q2" src="img/pedir-escolha-480.webp" srcset="img/pedir-escolha-480.webp 480w, img/pedir-escolha-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p3q3" src="img/pedir-dados-480.webp" srcset="img/pedir-dados-480.webp 480w, img/pedir-dados-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p3q4" src="img/pedir-conferir-480.webp" srcset="img/pedir-conferir-480.webp 480w, img/pedir-conferir-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <span class="dedo dedo-p3"></span>
             </div></div>
           </article>
 
-          <!-- 4. Acompanhe: a tela "Onde está" do app, etapa por etapa -->
+          <!-- 4. O endereço, Fazer pedido, e o acompanhamento até a entrega -->
           <article class="passo">
-            <span class="numero">4</span><h3>Receba ou retire</h3><p>Tele-entrega na sua casa ou retirada no balcão. Acompanhe cada etapa pelo&nbsp;app.</p>
+            <span class="numero">4</span><h3>Receba ou retire</h3><p>Tele-entrega na sua casa ou retirada no balcão. Acompanhe cada etapa pelo&nbsp;celular.</p>
             <div class="mini-cel" aria-hidden="true"><div class="mini-tela">
-              <img class="quadro" src="img/app-pedido-PAGO-480.webp" srcset="img/app-pedido-PAGO-480.webp 480w, img/app-pedido-PAGO-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro e2" src="img/app-pedido-PREPARANDO-480.webp" srcset="img/app-pedido-PREPARANDO-480.webp 480w, img/app-pedido-PREPARANDO-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro e3" src="img/app-pedido-PRONTO-480.webp" srcset="img/app-pedido-PRONTO-480.webp 480w, img/app-pedido-PRONTO-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro e4" src="img/app-pedido-ENVIADO-480.webp" srcset="img/app-pedido-ENVIADO-480.webp 480w, img/app-pedido-ENVIADO-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
-              <img class="quadro e5" src="img/app-pedido-ENTREGUE-480.webp" srcset="img/app-pedido-ENTREGUE-480.webp 480w, img/app-pedido-ENTREGUE-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="844" alt="" loading="lazy" decoding="async">
+              <img class="quadro" src="img/pedir-endereco-480.webp" srcset="img/pedir-endereco-480.webp 480w, img/pedir-endereco-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p4q1" src="img/pedir-pagar-fim-480.webp" srcset="img/pedir-pagar-fim-480.webp 480w, img/pedir-pagar-fim-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p4q2" src="img/pedir-feito-480.webp" srcset="img/pedir-feito-480.webp 480w, img/pedir-feito-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p4q3" src="img/pedir-onde-preparando-480.webp" srcset="img/pedir-onde-preparando-480.webp 480w, img/pedir-onde-preparando-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p4q4" src="img/pedir-onde-enviado-480.webp" srcset="img/pedir-onde-enviado-480.webp 480w, img/pedir-onde-enviado-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <img class="quadro depois p4q5" src="img/pedir-onde-entregue-480.webp" srcset="img/pedir-onde-entregue-480.webp 480w, img/pedir-onde-entregue-720.webp 720w" sizes="(min-width: 961px) 270px, 230px" width="390" height="807" alt="" loading="lazy" decoding="async">
+              <span class="dedo dedo-p4"></span>
             </div></div>
           </article>
         </div>
@@ -962,7 +915,7 @@
               <h3>Peça&nbsp;pelo&nbsp;app</h3>
               <p>Escolha no cardápio com preço de sócio, pague no Pix ou no cartão e acompanhe até&nbsp;chegar.</p>
               <ol class="pedido-etapas" aria-label="Acompanhe o pedido"><li>Pago</li><li>Preparando</li><li>A&nbsp;caminho</li><li>Entregue</li></ol>
-              <div class="clube-janela"><div class="celular"><img src="img/tela-cardapio-480.webp" srcset="img/tela-cardapio-480.webp 480w, img/tela-cardapio-780.webp 780w" sizes="220px" width="1170" height="2532" loading="lazy" alt="Cardápio do app com o preço de sócio"></div></div>
+              <div class="clube-janela"><div class="celular"><img src="img/tela-menu-480.webp" srcset="img/tela-menu-480.webp 480w, img/tela-menu-780.webp 780w" sizes="220px" width="1170" height="2532" loading="lazy" alt="Cardápio do Vini Sushi com o preço normal e o preço de sócio"></div></div>
             </li>
           </ul>
           <!-- No celular o botão fica dentro do preto (dono, 07/12/2026); no computador continua embaixo -->
@@ -1290,12 +1243,13 @@
   </script>
 <script>
   // "Pedir é rápido" no computador: o passo ativo mostra o celular dele desde o começo
-  // (as animações duram 10 s) e, com a seção na tela, passa sozinho para o próximo.
+  // (cada passo tem a sua duração) e, com a seção na tela, passa sozinho para o próximo.
   (function () {
     var itens = [].slice.call(document.querySelectorAll('.pedir-pc-item'));
     var cels = [].slice.call(document.querySelectorAll('.pedir-pc-celular .mini-cel'));
     if (!itens.length) return;
     var parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var DURACAO = [8000, 10000, 15000, 15000]; // a mesma das animações p1 a p4, no CSS
     var atual = 0, relogio = null, visivel = false;
     function mostrar(i) {
       atual = i;
@@ -1303,7 +1257,7 @@
       cels.forEach(function (c, j) { c.hidden = j !== i; });
       if (cels[i].getAnimations) cels[i].getAnimations({ subtree: true }).forEach(function (a) { a.currentTime = 0; });
       clearTimeout(relogio);
-      if (!parado && visivel) relogio = setTimeout(function () { mostrar((atual + 1) % cels.length); }, 10000);
+      if (!parado && visivel) relogio = setTimeout(function () { mostrar((atual + 1) % cels.length); }, DURACAO[i]);
     }
     itens.forEach(function (b, i) { b.addEventListener('click', function () { mostrar(i); }); });
     new IntersectionObserver(function (e) {
